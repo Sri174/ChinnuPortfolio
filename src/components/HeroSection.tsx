@@ -117,18 +117,6 @@ const HeroSection: React.FC<HeroSectionProps> = ({
             <Badge className="skill-badge bg-[#144552]/20 text-[#144552] border-[#144552]/30 interactive-element">
               API
             </Badge>
-            <motion.a
-              href={company.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex interactive-element"
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              <Badge className="skill-badge bg-white/10 border-black/20 text-black hover:bg-white/20 interactive-element">
-                COO @ {company.name}
-              </Badge>
-            </motion.a>
           </motion.div>
 
           {/* Title */}
