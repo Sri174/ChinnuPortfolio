@@ -51,6 +51,7 @@ import {
 import {
   Dialog,
   DialogContent,
+  DialogDescription,
   DialogHeader,
   DialogTitle,
   DialogTrigger,
@@ -74,6 +75,8 @@ interface Project {
   githubUrl?: string;
   liveUrl?: string;
   featured: boolean;
+  highlights?: string[];
+  screenshots?: { image: string; caption: string }[];
 }
 
 interface Skill {
@@ -97,7 +100,7 @@ interface Certification {
 
 const profile = {
   name: "VEERACHINNU M",
-  title: "AI & Data Science Student • COO & AI/ML Developer",
+  title: "AI & Data Science Student",
   email: "veerachinnumanikandan1@gmail.com",
   phone: "+91 9159573303",
   location: "India",
@@ -115,7 +118,26 @@ const company = {
 
 const projects: Project[] = [
   {
-    id: "p4",
+    id: "reno-aura",
+    title: "Reno AURA",
+    description: "A retail ERP copilot that answers questions about sales and stock, forecasts demand, and helps teams decide what to reorder.",
+    image: "/reno-aura-dashboards.png",
+    technologies: ["React", "Vite", "Recharts", "Python", "FastAPI", "OpenAI API", "SQLGlot", "MySQL", "pandas", "DuckDB"],
+    category: "AI/ML",
+    featured: true,
+    highlights: [
+      "Built a streaming text-to-SQL assistant that resolves product and branch names, validates read-only queries with SQLGlot, and limits results to authorized branches.",
+      "Developed demand forecasts and reorder plans that account for lead time and safety stock. Inventory views identify aging stock, estimate lost sales, and suggest transfers between warehouses and outlets.",
+      "Built React dashboards for comparing sales and margins across branches, with Excel and PDF exports and scheduled email briefings.",
+    ],
+    screenshots: [
+      { image: "/reno-aura-home.png", caption: "Workspace entry points for dashboards and chat" },
+      { image: "/reno-aura-chat.png", caption: "Chat prompts for investigating slow-moving stock, pricing, and sales trends" },
+      { image: "/reno-aura-dashboards.png", caption: "Dashboard directory for sales, margin, and stock analysis" },
+    ],
+  },
+  {
+    id: "p1",
     title: "Futureself AI",
     description:
       "Inspires students by visualizing their future selves in dream professions using Stable Diffusion xl. Dual journeys (ages 5–10 and 11–17) with a personality quiz, camera/upload input, and a personalized, shareable result card.",
@@ -125,10 +147,8 @@ const projects: Project[] = [
     category: "AI/ML",
     githubUrl: "https://github.com/Sri174/FutureSelfaii.git",
     liveUrl: "https://mvafutureself.netlify.app/",
-    featured: false,
+    featured: true,
   },
-
-
   {
     id: "p_invoice_json",
     title: "Invoice to JSON Converter",
@@ -175,20 +195,6 @@ const projects: Project[] = [
     category: "AI/ML",
     featured: true,
   },
-
-  {
-    id: "p1",
-    title: "Futureself AI",
-    description:
-      "Inspires students by visualizing their future selves in dream professions using Stable Diffusion xl. Dual journeys (ages 5–10 and 11–17) with a personality quiz, camera/upload input, and a personalized, shareable result card.",
-    image:
-      "/futureself.png",
-    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "Shadcn UI", "Genkit", "Stable Diffusion XL"],
-    category: "AI/ML",
-    githubUrl: "https://github.com/Sri174/FutureSelfaii.git",
-    liveUrl: "https://mvafutureself.netlify.app/",
-    featured: true,
-  },
   {
     id: "p2",
     title: "Z7i Website Frontend",
@@ -203,32 +209,6 @@ const projects: Project[] = [
     featured: true,
   },
   {
-    id: "p3",
-    title: "Decentralized File Storage",
-    description:
-      "Blockchain-based decentralized file storage ensuring transparency and reliability for secure data access.",
-    image:
-      "/blockchain.png",
-    technologies: ["Ethereum", "IPFS", "Web3.js", "React"],
-    category: "Blockchain",
-    githubUrl: "https://github.com/Sri174/Decentralizedfilestorage.git",
-    featured: true,
-  },
-  {
-    id: "p3",
-    title: "Z7i Website Frontend",
-    description:
-      "Responsive, user‑friendly frontend for Z7i website with modern web practices and accessibility.",
-    image:
-      "/z7i.png",
-    technologies: ["React", "TypeScript", "Tailwind CSS"],
-    category: "Web Development",
-    githubUrl: "https://bitbucket.org/z7i-web/frontend/src/main/",
-    liveUrl: "https://z7i.in/",
-    featured: false,
-  },
-
-  {
     id: "p4",
     title: "Dreamscape Room Builder AI",
     description:
@@ -241,7 +221,6 @@ const projects: Project[] = [
     liveUrl: "https://dreamscape-room-builder-ai-rn7y.vercel.app/",
     featured: true,
   },
-
   {
     id: "p6",
     title: "Payroll Desktop App",
@@ -252,7 +231,6 @@ const projects: Project[] = [
     technologies: ["Python", "Tkinter"],
     category: "Software",
     githubUrl: "https://github.com/Sri174/PayrollMva.git",
-    liveUrl: "https://lmsreportgenerator.streamlit.app/",
     featured: false
   },
   {
@@ -273,19 +251,6 @@ const projects: Project[] = [
     category: "Software",
     githubUrl: "https://github.com/Sri174/LMS_Report_Generator",
     liveUrl: "https://lmsreportgenerator.streamlit.app/",
-    featured: false,
-  },
-  {
-    id: "p7",
-    title: "Dreamscape Room Builder AI",
-    description:
-      "An AI-powered interior design tool that allows users to visualize and design rooms with artificial intelligence. Frontend application for creating dream spaces with interactive design features.",
-    image:
-      "/dream.png",
-    technologies: ["React", "AI/ML", "Web Design"],
-    category: "AI/ML",
-    githubUrl: "https://github.com/Sri174/dreamscape-room-builder-ai.git",
-    liveUrl: "https://dreamscape-room-builder-ai-rn7y.vercel.app/",
     featured: false,
   },
   {
@@ -409,14 +374,6 @@ const experiences: Experience[] = [
     company: "Reno Infomatics Pvt. Ltd.",
     period: "Dec 2025 – Jun 2026",
     description: "Developed and fine-tuned AI/ML models for enterprise ERP solutions.\nBuilt intelligent document processing systems for automated data extraction and validation.\nWorked on Invoice-to-JSON conversion pipelines using OCR, NLP, and Large Language Models.\nDesigned and trained custom machine learning models for structured data extraction from invoices and business documents.\nDeveloped AI-powered chatbot solutions integrated with ERP systems for automated user assistance and business process support.\nContributed to CRM and ERP application development by implementing AI-driven features and workflow automation.\nOptimized model performance through data preprocessing, feature engineering, evaluation, and continuous fine-tuning.\nCollaborated with cross-functional teams to deploy scalable AI solutions for real-world business operations."
-  },
-
-  {
-    role: "Chief Operating Officer",
-    company: "Skill Satron Technologies Pvt. Ltd.",
-    period: "Jun 2025 – Present",
-    description:
-      "Co‑Founder leading operations and UI development; launched AI‑based products and drove delivery. Skill Satron Technologies Pvt Ltd is an AI-first platform dedicated to revolutionizing career readiness. Join us in building a future where every learner is guided to career success with precision and impact."
   },
   {
     role: "Technical Mentor",
@@ -595,7 +552,7 @@ export default function Portfolio() {
 
   useEffect(() => {
     const handleScroll = () => {
-      const sections = ["hero", "about", "leadership", "experience", "projects", "resume", "skills", "certifications", "contact"];
+      const sections = ["hero", "about", "experience", "projects", "resume", "skills", "certifications", "contact"];
       const scrollPosition = window.scrollY + 100;
 
       for (const section of sections) {
@@ -858,7 +815,7 @@ export default function Portfolio() {
                 background: "radial-gradient(120px 40px at 50% 120%, rgba(107,58,56,0.3), transparent 60%)"
               }} />
               <div className="relative flex items-center gap-1 sm:gap-2">
-                {["hero", "about", "leadership", "experience", "projects", "skills", "certifications", "contact"].map((section) => (
+                {["hero", "about", "experience", "projects", "skills", "certifications", "contact"].map((section) => (
                   <button
                     key={section}
                     onClick={() => scrollToSection(section)}
@@ -957,7 +914,7 @@ export default function Portfolio() {
                 <div className="relative z-10 flex flex-col h-full pt-20 px-5 pb-8">
                   {/* Navigation Items */}
                   <nav className="flex flex-col gap-2.5 flex-1">
-                    {["hero", "about", "leadership", "experience", "projects", "skills", "certifications", "contact"].map((section, idx) => (
+                    {["hero", "about", "experience", "projects", "skills", "certifications", "contact"].map((section, idx) => (
                       <motion.button
                         key={section}
                         onClick={() => {
@@ -1091,11 +1048,6 @@ export default function Portfolio() {
               <Badge className="text-xs sm:text-sm bg-[#144552]/20 text-[#144552] border-[#144552]/30">AI & Data Science</Badge>
               <Badge className="text-xs sm:text-sm bg-[#144552]/20 text-[#144552] border-[#144552]/30">AI/ML Developer</Badge>
               <Badge className="text-xs sm:text-sm bg-[#144552]/20 text-[#144552] border-[#144552]/30">Design</Badge>
-              <a href={company.url} target="_blank" rel="noopener noreferrer" className="inline-flex">
-                <Badge className="text-xs sm:text-sm bg-white/10 border-black/20 text-black hover:bg-white/20 cursor-pointer">
-                  COO @ {company.name}
-                </Badge>
-              </a>
             </div>
             <p className="text-sm sm:text-base md:text-lg lg:text-xl xl:text-2xl text-black/80 mb-6 sm:mb-8 max-w-3xl mx-auto px-2">
               {profile.title}
@@ -1235,181 +1187,6 @@ export default function Portfolio() {
               </div>
             </div>
           </motion.div>
-        </div>
-      </section>
-
-      {/* Leadership Section */}
-      <section id="leadership" className="py-20 relative overflow-hidden">
-        {/* Floating orbs */}
-        <motion.div
-          className="absolute top-20 left-10 w-32 h-32 rounded-full bg-gradient-to-br from-[#144552]/20 to-[#1e5a6b]/20 blur-3xl"
-          animate={{
-            y: [0, -30, 0],
-            x: [0, 20, 0],
-            scale: [1, 1.2, 1],
-          }}
-          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <motion.div
-          className="absolute bottom-20 right-10 w-40 h-40 rounded-full bg-gradient-to-br from-[#38F9D7]/20 to-[#144552]/20 blur-3xl"
-          animate={{
-            y: [0, 40, 0],
-            x: [0, -30, 0],
-            scale: [1, 1.3, 1],
-          }}
-          transition={{ duration: 10, repeat: Infinity, ease: "easeInOut" }}
-        />
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeInOut' }}
-            viewport={{ once: true }}
-            className="text-center mb-12"
-          >
-            <h2 className="text-fluid-h2 font-bold font-[Georgia,serif] mb-10 text-[#144552]">
-              Leadership — COO @ Skill Satron Technologies
-            </h2>
-            <p className="text-fluid-p text-black/80 max-w-3xl mx-auto">
-              Driving product, delivery, and operations for growing tech initiatives.
-            </p>
-          </motion.div>
-
-          <div className="grid lg:grid-cols-2 gap-8">
-            <motion.div
-              initial={{ opacity: 0, x: -40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden bg-[#144552]/10 backdrop-blur-sm rounded-2xl p-6 border border-[#144552]/40 shadow-lg shadow-black/10 hover:shadow-2xl transition-all duration-500 ease-in-out"
-            >
-              {/* Animated gradient background on hover */}
-              <motion.div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                style={{
-                  background: 'radial-gradient(circle at 20% 50%, rgba(20, 69, 82, 0.15) 0%, transparent 50%)',
-                }}
-              />
-
-              {/* Animated border glow */}
-              <motion.div
-                className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100"
-                animate={{
-                  boxShadow: [
-                    'inset 0 0 20px rgba(20, 69, 82, 0), inset 0 0 0px rgba(20, 69, 82, 0)',
-                    'inset 0 0 20px rgba(20, 69, 82, 0.3), inset 0 0 0px rgba(20, 69, 82, 0.1)',
-                    'inset 0 0 20px rgba(20, 69, 82, 0), inset 0 0 0px rgba(20, 69, 82, 0)',
-                  ]
-                }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-
-              <div className="relative z-10">
-                <div className="flex items-center gap-4">
-                  <motion.div
-                    whileHover={{ scale: 1.15, rotate: 5 }}
-                    transition={{ type: 'spring', stiffness: 300 }}
-                  >
-                    <img
-                      src={company.logoPath}
-                      alt="Skill Satron Logo"
-                      className="w-14 h-14 rounded-md object-contain bg-white/5 p-2"
-                      onError={(e) => { (e.currentTarget as HTMLImageElement).style.display = 'none'; }}
-                    />
-                  </motion.div>
-                  <div>
-                    <motion.a
-                      href={company.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ color: '#1e5a6b' }}
-                      className="text-xl font-semibold text-[#144552] transition-colors duration-300"
-                    >
-                      {company.name}
-                    </motion.a>
-                    <p className="text-black/60">Chief Operating Officer • Jun 2025 – Present</p>
-                  </div>
-                </div>
-                <div className="mt-6 grid sm:grid-cols-2 gap-4">
-                  <div className="bg-white/5 rounded-xl p-4 border border-[#144552]/20">
-                    <p className="text-black">
-                      Spearhead product roadmaps and ship features with cross‑functional teams.
-                    </p>
-                  </div>
-                  <div className="bg-white/5 rounded-xl p-4 border border-[#144552]/20">
-                    <p className="text-black">
-                      Optimize delivery processes and stakeholder communication.
-                    </p>
-                  </div>
-                  <div className="bg-white/5 rounded-xl p-4 border border-[#144552]/20">
-                    <p className="text-black">
-                      Mentor engineers; champion UI/UX quality and accessibility.
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, x: 40 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.6, ease: 'easeInOut' }}
-              viewport={{ once: true }}
-              className="group relative overflow-hidden bg-[#144552]/10 backdrop-blur-sm rounded-2xl p-6 border border-[#144552]/40 shadow-lg shadow-black/10 hover:shadow-2xl transition-all duration-500 ease-in-out"
-            >
-              {/* Animated gradient background on hover */}
-              <motion.div
-                className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"
-                style={{
-                  background: 'radial-gradient(circle at 80% 50%, rgba(102, 11, 5, 0.15) 0%, transparent 50%)',
-                }}
-              />
-
-              {/* Floating animated glow */}
-              <motion.div
-                className="pointer-events-none absolute -top-16 -right-16 h-48 w-48 rounded-full bg-gradient-to-br from-[#144552]/25 to-[#144552]/25 blur-2xl group-hover:opacity-100"
-                animate={{
-                  scale: [1, 1.2, 1],
-                  opacity: [0.5, 0.8, 0.5],
-                }}
-                transition={{ duration: 3, repeat: Infinity }}
-              />
-
-              {/* Animated border glow */}
-              <motion.div
-                className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 group-hover:opacity-100"
-                animate={{
-                  boxShadow: [
-                    'inset 0 0 20px rgba(102, 11, 5, 0), inset 0 0 0px rgba(102, 11, 5, 0)',
-                    'inset 0 0 20px rgba(102, 11, 5, 0.3), inset 0 0 0px rgba(102, 11, 5, 0.1)',
-                    'inset 0 0 20px rgba(102, 11, 5, 0), inset 0 0 0px rgba(102, 11, 5, 0)',
-                  ]
-                }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-
-              <div className="relative z-10">
-                <h3 className="text-2xl font-semibold text-[#144552] mb-4">Focus Areas</h3>
-                <ul className="space-y-3 text-black/80 list-disc pl-6">
-                  <li>Product strategy, release management, and quality gates</li>
-                  <li>Operations, reporting, and process automation</li>
-                  <li>Client communication, demos, and onboarding</li>
-                </ul>
-                <motion.a
-                  href={company.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex mt-6"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.95 }}
-                >
-                  <Button className="bg-gradient-to-r from-[#144552] to-[#1e5a6b] text-white rounded-full px-6 hover:from-[#1e5a6b] hover:to-[#144552] transition-all duration-500 ease-in-out shadow-lg hover:shadow-xl">
-                    Visit Company Site
-                  </Button>
-                </motion.a>
-              </div>
-            </motion.div>
-          </div>
         </div>
       </section>
 
@@ -1765,17 +1542,31 @@ export default function Portfolio() {
                   transition={{ duration: 0.3, ease: 'easeInOut' }}
                   className="h-full"
                 >
-                  <Card className="bg-white backdrop-blur-sm rounded-3xl overflow-hidden h-full flex flex-col shadow-lg hover:shadow-2xl transition-all duration-500 ease-in-out border-0">
+                  <Card className="relative bg-white backdrop-blur-sm rounded-3xl overflow-hidden h-full flex flex-col shadow-lg hover:shadow-2xl transition-all duration-500 ease-in-out border-0">
                     {/* Image Container with Running Line Effect */}
                     <div className="relative p-3 sm:p-4 pb-0 overflow-hidden">
                       <div className="overflow-hidden rounded-2xl relative h-40 sm:h-44 md:h-48">
-                        <motion.img
-                          src={project.image}
-                          alt={project.title}
-                          className="w-full h-full object-cover"
-                          whileHover={{ scale: 1.1 }}
-                          transition={{ duration: 0.6, ease: "easeOut" }}
-                        />
+                        {project.id === "reno-aura" ? (
+                          <div className="grid h-full grid-cols-2 gap-1 bg-white">
+                            {[
+                              { src: project.image, label: "Dashboards" },
+                              { src: "/reno-aura-chat.png", label: "AI chat" },
+                            ].map(({ src, label }) => (
+                              <figure key={label} className="flex min-w-0 flex-col overflow-hidden rounded-lg border bg-slate-50">
+                                <img src={src} alt={label + " in Reno AURA"} className="min-h-0 w-full flex-1 object-cover object-center" />
+                                <figcaption className="bg-white px-2 py-1 text-center text-xs font-semibold text-[#144552]">{label}</figcaption>
+                              </figure>
+                            ))}
+                          </div>
+                        ) : (
+                          <motion.img
+                            src={project.image}
+                            alt={project.title}
+                            className="w-full h-full object-cover"
+                            whileHover={{ scale: 1.1 }}
+                            transition={{ duration: 0.6, ease: "easeOut" }}
+                          />
+                        )}
                         {/* Running line overlay effect */}
                         <motion.div
                           className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
@@ -1801,6 +1592,29 @@ export default function Portfolio() {
 
                       {/* Buttons Container with Staggered Animation */}
                       <div className="flex flex-wrap gap-2 sm:gap-3 justify-center pt-2">
+                        {project.screenshots && (
+                          <Dialog>
+                            <DialogTrigger asChild>
+                              <button type="button" aria-label="Open Reno AURA project details" className="absolute inset-0 z-10 cursor-pointer rounded-3xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#144552]" />
+                            </DialogTrigger>
+                            <DialogContent className="max-h-[90dvh] overflow-y-auto rounded-2xl bg-white text-slate-900 sm:max-w-4xl">
+                              <DialogHeader>
+                                <DialogTitle className="pr-6 text-2xl text-[#144552]">{project.title}</DialogTitle>
+                                <DialogDescription>{project.description}</DialogDescription>
+                              </DialogHeader>
+                              <ul className="list-disc space-y-2 pl-5 text-sm leading-relaxed">
+                                {project.highlights?.map(detail => <li key={detail}>{detail}</li>)}
+                              </ul>
+                              <p className="text-sm text-slate-600"><strong>Built with</strong> {project.technologies.join(", ")}</p>
+                              {project.screenshots.map(screen => (
+                                <figure key={screen.image} className="overflow-hidden rounded-xl border">
+                                  <img src={screen.image} alt={screen.caption} loading="lazy" width="1920" height="991" className="block h-auto w-full" />
+                                  <figcaption className="px-4 py-2 text-sm text-slate-700">{screen.caption}</figcaption>
+                                </figure>
+                              ))}
+                            </DialogContent>
+                          </Dialog>
+                        )}
                         {project.liveUrl && (
                           <motion.a
                             href={project.liveUrl}
