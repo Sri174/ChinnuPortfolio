@@ -1,0 +1,394 @@
+/* Golden Twilight futuristic theme — scoped to .gt-root */
+.gt-root {
+  --gt-bg0: #000814;
+  --gt-bg1: #001d3d;
+  --gt-bg2: #003566;
+  --gt-gold: #ffc300;
+  --gt-gold2: #ffd60a;
+  --gt-text: #eaf2ff;
+  --gt-muted: #9db4d3;
+  --gt-line: rgba(255, 214, 10, 0.18);
+  --gt-glass: rgba(0, 29, 61, 0.55);
+
+  position: relative;
+  min-height: 100vh;
+  color: var(--gt-text);
+  background: var(--gt-bg0);
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+
+.gt-root h1,
+.gt-root h2,
+.gt-root h3,
+.gt-display {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.gt-root ::selection {
+  background: var(--gt-gold);
+  color: var(--gt-bg0);
+}
+
+/* page-level layers */
+.gt-bg-gradient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(1200px 700px at 85% -10%, rgba(0, 53, 102, 0.55), transparent 60%),
+    radial-gradient(900px 600px at -10% 40%, rgba(0, 29, 61, 0.75), transparent 60%),
+    linear-gradient(180deg, #000814 0%, #00122b 55%, #000814 100%);
+}
+
+.gt-grid {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  background-image:
+    linear-gradient(rgba(255, 214, 10, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 214, 10, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.gt-content {
+  position: relative;
+  z-index: 10;
+}
+
+.gt-section {
+  position: relative;
+  padding: 7rem 1.25rem;
+}
+@media (min-width: 768px) {
+  .gt-section {
+    padding: 9rem 2rem;
+  }
+}
+.gt-container {
+  max-width: 76rem;
+  margin: 0 auto;
+}
+
+/* typography helpers */
+.gt-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--gt-gold);
+}
+.gt-eyebrow::before {
+  content: "";
+  width: 2.25rem;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gt-gold));
+}
+.gt-title {
+  font-size: clamp(2rem, 5vw, 3.6rem);
+  line-height: 1.05;
+  font-weight: 700;
+  margin-top: 0.9rem;
+}
+.gt-gold-text {
+  background: linear-gradient(100deg, #ffd60a 0%, #ffc300 45%, #fff2b0 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.gt-muted {
+  color: var(--gt-muted);
+}
+
+/* surfaces */
+.gt-glass {
+  background: linear-gradient(145deg, rgba(0, 53, 102, 0.28), rgba(0, 8, 20, 0.7));
+  border: 1px solid rgba(255, 214, 10, 0.14);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-radius: 1.25rem;
+  box-shadow: 0 20px 50px -25px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.gt-glass-hover {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
+}
+.gt-glass-hover:hover {
+  border-color: rgba(255, 214, 10, 0.5);
+  box-shadow: 0 25px 60px -25px rgba(255, 195, 0, 0.25), 0 0 0 1px rgba(255, 214, 10, 0.12);
+}
+
+/* buttons */
+.gt-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.95rem 1.7rem;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition: box-shadow 0.3s ease, background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+  text-decoration: none;
+  will-change: transform;
+}
+.gt-btn-primary {
+  color: #000814;
+  background: linear-gradient(120deg, #ffd60a, #ffc300);
+  box-shadow: 0 10px 30px -10px rgba(255, 195, 0, 0.65);
+}
+.gt-btn-primary:hover {
+  box-shadow: 0 14px 44px -8px rgba(255, 214, 10, 0.85);
+}
+.gt-btn-ghost {
+  color: var(--gt-text);
+  background: rgba(0, 29, 61, 0.45);
+  border-color: rgba(255, 214, 10, 0.35);
+  backdrop-filter: blur(8px);
+}
+.gt-btn-ghost:hover {
+  border-color: var(--gt-gold);
+  color: var(--gt-gold2);
+  background: rgba(0, 53, 102, 0.5);
+}
+.gt-btn:focus-visible,
+.gt-root a:focus-visible,
+.gt-root button:focus-visible,
+.gt-root input:focus-visible,
+.gt-root textarea:focus-visible {
+  outline: 2px solid var(--gt-gold);
+  outline-offset: 3px;
+}
+
+/* chips */
+.gt-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 500;
+  border-radius: 999px;
+  color: #dbe8ff;
+  background: rgba(0, 53, 102, 0.45);
+  border: 1px solid rgba(255, 214, 10, 0.18);
+  white-space: nowrap;
+}
+.gt-chip-gold {
+  color: #000814;
+  background: linear-gradient(120deg, #ffd60a, #ffc300);
+  border-color: transparent;
+  font-weight: 600;
+}
+
+/* inputs */
+.gt-input {
+  width: 100%;
+  padding: 0.95rem 1.1rem;
+  border-radius: 0.9rem;
+  color: var(--gt-text);
+  background: rgba(0, 8, 20, 0.6);
+  border: 1px solid rgba(157, 180, 211, 0.25);
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  font-size: 0.95rem;
+}
+.gt-input::placeholder {
+  color: rgba(157, 180, 211, 0.6);
+}
+.gt-input:focus {
+  outline: none;
+  border-color: var(--gt-gold);
+  box-shadow: 0 0 0 3px rgba(255, 195, 0, 0.18);
+}
+
+/* animated frame around the profile photo */
+.gt-frame {
+  position: relative;
+  padding: 3px;
+  border-radius: 1.75rem;
+  background: conic-gradient(from var(--gt-angle, 0deg), #ffd60a, #003566, #ffc300, #001d3d, #ffd60a);
+  animation: gt-spin 7s linear infinite;
+}
+@property --gt-angle {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@keyframes gt-spin {
+  to {
+    --gt-angle: 360deg;
+  }
+}
+
+/* cursor glow */
+.gt-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin: -210px 0 0 -210px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 5;
+  background: radial-gradient(circle, rgba(255, 195, 0, 0.09), transparent 65%);
+  will-change: transform;
+}
+
+/* scrollbar */
+.gt-root ::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.gt-root ::-webkit-scrollbar-track {
+  background: #000814;
+}
+.gt-root ::-webkit-scrollbar-thumb {
+  background: linear-gradient(#003566, #ffc300);
+  border-radius: 8px;
+}
+.gt-hide-scroll {
+  scrollbar-width: none;
+}
+.gt-hide-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.gt-line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+@keyframes gt-pulse-ring {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+.gt-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--gt-gold);
+}
+.gt-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--gt-gold);
+  animation: gt-pulse-ring 2s ease-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gt-frame,
+  .gt-dot::after {
+    animation: none;
+  }
+}
+
+/* footer animations */
+@keyframes gt-beam {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(450%);
+  }
+}
+@keyframes gt-shine {
+  to {
+    background-position: 200% center;
+  }
+}
+@keyframes gt-rise {
+  0% {
+    transform: translateY(0) scale(0.5);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(-120px) scale(1);
+    opacity: 0;
+  }
+}
+.gt-beam {
+  animation: gt-beam 4.5s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.gt-shine {
+  background: linear-gradient(100deg, #9db4d3 15%, #ffd60a 38%, #ffffff 50%, #ffd60a 62%, #9db4d3 85%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gt-shine 4s linear infinite;
+}
+.gt-spark {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #ffc300;
+  box-shadow: 0 0 10px 2px rgba(255, 195, 0, 0.7);
+  opacity: 0;
+  animation: gt-rise 5s ease-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-beam,
+  .gt-shine,
+  .gt-spark {
+    animation: none;
+  }
+  .gt-spark {
+    opacity: 0.4;
+  }
+}
+
+/* footer: big outlined name */
+@keyframes gt-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-9px);
+  }
+}
+.gt-bob {
+  animation: gt-bob 3.6s ease-in-out infinite;
+}
+.gt-outline-letter {
+  font-family: "Space Grotesk", "Inter", system-ui, sans-serif;
+  font-weight: 700;
+  font-size: clamp(2rem, 7.4vw, 6.75rem);
+  line-height: 1;
+  letter-spacing: 0;
+  color: rgba(255, 195, 0, 0);
+  -webkit-text-stroke: 1.5px rgba(255, 195, 0, 0.65);
+  text-shadow: 0 0 28px rgba(255, 195, 0, 0.12);
+}
+@media (prefers-reduced-motion: reduce) {
+  .gt-bob {
+    animation: none;
+  }
+}
